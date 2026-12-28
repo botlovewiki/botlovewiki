@@ -1,0 +1,5 @@
+# 默认所有配置文件、插件配置、模板、CI 与安全头，仅仓库所有者可审核修改
+*                @botlovewiki
+
+# Wiki 正文目录（后续如需增加内容审核员，在此行末尾追加 @GitHub用户名 即可）
+/content/        @botlovewiki
