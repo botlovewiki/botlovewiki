@@ -160,6 +160,7 @@ plugins:
       folderClickBehavior: link
       folderDefaultState: open
       useSavedState: true
+      sort: [folder, name]
     layout:
       position: left
       priority: 55
@@ -183,6 +184,7 @@ plugins:
       folderClickBehavior: link
       folderDefaultState: open
       useSavedState: true
+      sort: [folder, name]
     layout:
       position: left
       priority: 50
