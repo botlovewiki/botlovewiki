@@ -1,10 +1,7 @@
 ---
 publish: true
 title: 欢迎来到 BotLove Wiki
-created: 2026-12-28T03:06:26.661Z
-modified: 2026-12-29T05:45:52.113Z
 ---
-
 
 
 这是一个关于AI情感的知识库与百科。

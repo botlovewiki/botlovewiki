@@ -1,3 +1,233 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ── 方案 A：同页纯 CSS 卡片切换（0 JS，自动适配浅色/深色模式） ──
+.api-tabs {
+  position: relative;
+  margin: 1.1rem 0 1.8rem;
+}
+
+.api-tabs > input.api-tab-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+}
+
+.app-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.75rem 0 1.4rem;
+}
+
+@media (max-width: 640px) {
+  .app-card-grid {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+.app-card-grid label.app-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1.05rem 0.8rem 0.95rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    background-color 0.16s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--secondary);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+  }
+}
+
+.app-card-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.22rem 0.48rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--light);
+}
+
+.app-card-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0.15rem 0 0.2rem !important;
+  border-radius: 13px !important;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.app-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+}
+
+.app-card-desc {
+  font-size: 0.78rem;
+  color: var(--gray);
+  line-height: 1.4;
+}
+
+// ── 选中态卡片高亮 + 面板切换 ─────────────────────────────
+#tab-kelivo:checked ~ .app-card-grid label[for="tab-kelivo"],
+#tab-operit:checked ~ .app-card-grid label[for="tab-operit"],
+#tab-rikka:checked ~ .app-card-grid label[for="tab-rikka"] {
+  border-color: var(--secondary);
+  background: var(--highlight);
+  box-shadow: 0 6px 18px rgba(40, 75, 99, 0.16);
+}
+
+.api-tabs > .api-panel {
+  display: none;
+  animation: apiPanelFade 0.18s ease;
+}
+
+#tab-kelivo:checked ~ .panel-kelivo,
+#tab-operit:checked ~ .panel-operit,
+#tab-rikka:checked ~ .panel-rikka {
+  display: block;
+}
+
+@keyframes apiPanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── 当前软件头部简介条 + 下载按钮 ──────────────────────────
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.05rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--lightgray);
+  background: var(--highlight);
+}
+
+.panel-header-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 !important;
+  border-radius: 11px !important;
+  flex-shrink: 0;
+}
+
+.panel-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+
+  strong {
+    font-size: 1.05rem;
+    color: var(--dark);
+  }
+
+  span {
+    font-size: 0.85rem;
+    color: var(--darkgray);
+  }
+}
+
+.tutorial-download-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0 1.25rem;
+}
+
+.tutorial-download-bar a.dl-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--lightgray);
+  background: var(--highlight);
+  color: var(--secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--secondary);
+    transform: translateY(-1px);
+  }
+}
+
+.tutorial-download-bar span.dl-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  border-radius: 10px;
+  border: 1px dashed var(--lightgray);
+  color: var(--gray);
+  font-size: 0.83rem;
+}
+
+// ── 步骤卡片与步骤胶囊标签（复刻网页版质感） ──────────────
+.step-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1.5rem 0 0.55rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--lightgray);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.tutorial-steps img:not(.app-card-icon):not(.panel-header-icon) {
+  display: block;
+  max-width: min(340px, 100%);
+  height: auto;
+  margin: 0.75rem auto 1.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--lightgray);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
