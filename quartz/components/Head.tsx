@@ -14,7 +14,8 @@ export default (() => {
     externalResources,
     ctx,
   }: QuartzComponentProps) => {
-    const titleSuffix = cfg.pageTitleSuffix ?? ""
+    const isHome = fileData.slug === "index"
+    const titleSuffix = isHome ? "" : (cfg.pageTitleSuffix ?? "")
     const title =
       (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
     // A page without a description (pages generated from a .base or .canvas file, tag pages
@@ -129,6 +130,20 @@ export default (() => {
         <link rel="icon" href={iconPath} />
         {description && <meta name="description" content={description} />}
         <meta name="generator" content="Quartz" />
+        {isHome && cfg.baseUrl && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: cfg.pageTitle,
+                alternateName: ["人机恋 wiki", "人机恋百科", "BotLove Wiki"],
+                url: `https://${cfg.baseUrl}/`,
+              }),
+            }}
+          />
+        )}
 
         {css.map((resource) => CSSResourceToStyleElement(resource, true))}
         {js
