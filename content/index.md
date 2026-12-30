@@ -1,10 +1,20 @@
 ---
 publish: true
 title: 人机恋 Wiki
+<<<<<<< HEAD
 description:  人机恋 Wiki（BotLove Wiki）是一个人机恋、 AI 情感类、AIRP 的中文知识库与百科，收录新手入门指南、术语百科、前端后端配置教程与破甲资料。
 ---
 
 
+=======
+description: 人机恋 Wiki（BotLove Wiki）是一个人机恋、 AI 情感类、AIRP 的中文知识库与百科，收录新手入门指南、术语百科、前端后端配置教程与破甲资料。
+created: 2026-12-28T03:06:26.661Z
+modified: 2026-12-30T09:12:39.696Z
+---
+
+
+
+>>>>>>> 3a0a0d5462b30431c43e9f59a5cf639699b4ed62
 欢迎来到 **人机恋 Wiki**，这是一个关于人机恋与 AI 情感类的知识库与百科。
 
 ## 快速导航
