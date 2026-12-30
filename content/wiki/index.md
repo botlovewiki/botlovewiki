@@ -1,9 +1,9 @@
 ---
 publish: true
-title: Wiki
-<<<<<<< HEAD
-description:  收录人机恋的各类圈内术语、设定与概念词条。
+created: 2026-12-30T10:24:03.703Z
+modified: 2026-12-30T10:24:03.704Z
 ---
+
 
 
 这里收录人机恋的各类词条与百科内容。
