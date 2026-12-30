@@ -1,8 +1,6 @@
 ---
 publish: true
 title: 教程
-created: 2026-12-27T23:32:01.647Z
-modified: 2026-12-27T23:32:01.647Z
 ---
 
 
